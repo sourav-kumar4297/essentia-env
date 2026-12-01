@@ -17,18 +17,26 @@ export const ROUTES = [
 
 const buildProjectsContext = () => {
     if (!projectsData || !Array.isArray(projectsData)) return '• no projects loaded.';
-    return projectsData.map(p => {
-        const status = p.stats?.find(s => s.label.toLowerCase().includes('status'))?.value || '';
-        const size = p.stats?.find(s => s.label.toLowerCase().includes('size'))?.value || '';
-        return `• project: ${p.title.toLowerCase()} | category: ${p.category.toLowerCase()} | size: ${size} | status: ${status} | slug: ${p.slug} | exact_url: /projects/${p.slug}`;
-    }).join('\n');
+    const seen = new Set();
+    const byCategory = {};
+    for (const p of projectsData) {
+        if (seen.has(p.slug)) continue;
+        seen.add(p.slug);
+        const extra = ['size', 'status']
+            .map(k => p.stats?.find(s => s.label.toLowerCase().includes(k))?.value)
+            .filter(Boolean)
+            .join(', ');
+        const cat = p.category.toLowerCase();
+        (byCategory[cat] ||= []).push(extra ? `${p.slug} (${extra.toLowerCase()})` : p.slug);
+    }
+    return Object.entries(byCategory).map(([cat, items]) => `• ${cat}: ${items.join(', ')}`).join('\n');
 };
 
 const buildServicesContext = () => {
     if (!servicesData || !Array.isArray(servicesData)) return '• no services loaded.';
     return servicesData.map(s => {
-        const includes = s.includes ? s.includes.join(', ').toLowerCase() : '';
-        return `• service: ${s.title.toLowerCase()} | intro: ${s.introTitle.toLowerCase()} | includes: ${includes} | exact_url: /services/${s.slug}`;
+        const includes = s.includes?.length ? ` | includes: ${s.includes.join(', ').toLowerCase()}` : '';
+        return `• ${s.slug}: ${s.introTitle.toLowerCase()}${includes}`;
     }).join('\n');
 };
 
@@ -56,12 +64,12 @@ ABOUT ESSENTIA ENVIRONMENTS
 • social: instagram @essentiaenvironments | facebook essentiaenvironment | linkedin essentia-environments | youtube @essentiaenvironments
 
 ═══════════════════════════════════════════════════
-SERVICES (WITH EXACT URLs)
+SERVICES (slug: intro — url is /services/<slug>)
 ═══════════════════════════════════════════════════
 ${servicesContext}
 
 ═══════════════════════════════════════════════════
-PORTFOLIO & PROJECTS (WITH EXACT URLs)
+PORTFOLIO & PROJECTS (by category — each entry is a slug, url is /projects/<slug>, title is the slug with spaces)
 ═══════════════════════════════════════════════════
 ${projectsContext}
 

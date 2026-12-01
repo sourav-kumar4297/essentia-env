@@ -233,37 +233,87 @@ async function handleCareer(request, env) {
   return json({ message: 'Application sent successfully' })
 }
 
-async function handleChat(request, env) {
+const CHAT_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b']
+
+function retryAfterMs(response, text) {
+  const header = Number(response.headers.get('retry-after'))
+  if (header > 0) return header * 1000
+  const match = /try again in (?:(\d+)m)?([\d.]+)s/i.exec(text)
+  if (match) return (Number(match[1] || 0) * 60 + Number(match[2])) * 1000
+  return 10_000
+}
+
+async function handleChat(request, env, ctx) {
   const key = env.GROQ_API_KEY
   if (!key) return json({ error: { message: 'Chat is not configured' } }, 503)
   const raw = await request.text()
   if (raw.length > 1_000_000) return json({ error: { message: 'Payload too large' } }, 413)
 
-  let body = raw
+  let payload
   try {
-    const parsed = JSON.parse(raw || '{}')
-    parsed.user = 'ee-chatbot'
-    body = JSON.stringify(parsed)
+    payload = JSON.parse(raw || '{}')
+    payload.user = 'ee-chatbot'
   } catch {
     return json({ error: { message: 'Invalid JSON' } }, 400)
   }
 
-  const groq = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${key}`,
-    },
-    body,
-  })
-  return new Response(await groq.text(), {
+  // Free-tier Groq limits tokens per minute per model, so a rate-limited model falls through to the next one.
+  const models = [...new Set([payload.model || CHAT_MODELS[0], ...CHAT_MODELS])]
+  const callGroq = (model) =>
+    fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${key}`,
+      },
+      body: JSON.stringify({ ...payload, model }),
+    })
+
+  let groq
+  let text = ''
+  let soonest = null
+  for (const model of models) {
+    groq = await callGroq(model)
+    text = await groq.text()
+    if (groq.status !== 429) break
+    const wait = retryAfterMs(groq, text)
+    if (!soonest || wait < soonest.wait) soonest = { model, wait }
+  }
+  if (groq.status === 429 && soonest && soonest.wait <= 20_000) {
+    await new Promise((resolve) => setTimeout(resolve, soonest.wait + 250))
+    groq = await callGroq(soonest.model)
+    text = await groq.text()
+  }
+  try {
+    const parsed = JSON.parse(text)
+    if (parsed?.usage) {
+      const ingest = env.CHAT_USAGE_INGEST_URL || 'https://essentia-home-chatbot.souravkumar4297.workers.dev/usage/ingest'
+      const job = fetch(ingest, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          brand: 'ee',
+          prompt: parsed.usage.prompt_tokens || 0,
+          completion: parsed.usage.completion_tokens || 0,
+          total: parsed.usage.total_tokens || 0,
+          model: parsed.model || null,
+          source: 'ee-worker',
+        }),
+      }).catch(() => {})
+      if (ctx?.waitUntil) ctx.waitUntil(job)
+      else await job
+    }
+  } catch {
+    /* usage metering must not block the reply */
+  }
+  return new Response(text, {
     status: groq.status,
     headers: { 'Content-Type': groq.headers.get('content-type') || 'application/json' },
   })
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url)
     const route = url.pathname.replace(/\/$/, '')
     if (route !== '/api/contact' && route !== '/api/career' && route !== '/api/groq-chat') {
@@ -276,7 +326,7 @@ export default {
     }
 
     try {
-      if (route === '/api/groq-chat') return await handleChat(request, env)
+      if (route === '/api/groq-chat') return await handleChat(request, env, ctx)
       if (route === '/api/contact') return await handleContact(request, env)
       return await handleCareer(request, env)
     } catch (error) {

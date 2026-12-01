@@ -82,7 +82,7 @@ const parseResponse = (text) => {
 const buildHistory = (messages) =>
  messages
  .filter(m => m.role === 'bot' || m.role === 'user')
- .slice(-10)
+ .slice(-6)
  .map(m => ({
  role: m.role === 'bot' ? 'assistant' : 'user',
  content: m.content.replace(/\[\[[\s\S]*?\]\]/ig, '').trim(),
@@ -95,6 +95,7 @@ const callClaude = async (userText, history, systemPrompt) => {
  body: JSON.stringify({
  model: 'openai/gpt-oss-20b',
  max_tokens: 600,
+ reasoning_effort: 'low',
  messages: [
  { role: 'system', content: systemPrompt },
  ...history,
@@ -107,7 +108,18 @@ const callClaude = async (userText, history, systemPrompt) => {
  throw new Error(e?.error?.message ||`api error ${res.status}`);
  }
  const data = await res.json();
- return data.choices[0].message.content;
+ const content = data?.choices?.[0]?.message?.content?.trim();
+ if (!content) throw new Error('empty reply');
+ return content;
+};
+
+const askWithRetry = async (...args) => {
+ try {
+ return await callClaude(...args);
+ } catch (_) {
+ await new Promise(r => setTimeout(r, 1500));
+ return callClaude(...args);
+ }
 };
 
 const MessageContent = ({ text }) => {
@@ -352,7 +364,7 @@ const ChatbotWidget = () => {
  setIsLoading(true);
 
  try {
- const rawReply = await callClaude(userText, buildHistory(messages), buildSystemPrompt(location.pathname));
+ const rawReply = await askWithRetry(userText, buildHistory(messages), buildSystemPrompt(location.pathname));
  const { reply, redirectTo, formData, projectSlugs, serviceTypes } = parseResponse(rawReply);
 
  if (reply) addMsg({ role: 'bot', content: reply.toLowerCase() });
@@ -380,7 +392,7 @@ const ChatbotWidget = () => {
  }
  } catch (err) {
  console.error('chatbot error:', err);
- addMsg({ role: 'bot', content: 'something went wrong. please try again in a moment.' });
+ addMsg({ role: 'bot', content: 'i am receiving a lot of questions right now — please ask again in a few seconds. you can also reach our team directly at +91-9810088877 or info@essentia.in.' });
  } finally {
  setIsLoading(false);
  }
