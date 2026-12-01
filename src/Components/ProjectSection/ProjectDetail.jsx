@@ -61,6 +61,25 @@ const ProjectDetail = () => {
  }}
  />
 
+ {project.boards?.length > 0 ? (
+ <section className="bg-black py-10 md:py-16">
+ <div className="max-w-[1400px] mx-auto px-4 md:px-16 lg:px-24 flex flex-col">
+ {project.boards.map((src, idx) => (
+ <img
+ key={src}
+ src={src}
+ alt={`${project.title} ${idx + 1}`}
+ loading={idx < 2 ? "eager" : "lazy"}
+ decoding="async"
+ width="1920"
+ height="1080"
+ className="block w-full h-auto"
+ />
+ ))}
+ </div>
+ </section>
+ ) : (
+ <>
  {/* ========================================== */}
  {/* PROJECT DETAILS */}
  {/* ========================================== */}
@@ -217,6 +236,8 @@ const ProjectDetail = () => {
  )}
  </div>
  </section>
+ </>
+ )}
  </main>
  );
 };

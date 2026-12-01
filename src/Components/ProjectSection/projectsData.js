@@ -17,6 +17,20 @@ export const projectsData = [
       { id: 7, title: "View 7", category: "Interior", image: "/new-projects/chennai-residence/10.jpg" },
       { id: 8, title: "View 8", category: "Interior", image: "/new-projects/chennai-residence/11.jpg" }
     ],
+    boards: [
+      "/new-projects/chennai-residence/1.jpg",
+      "/new-projects/chennai-residence/2.jpg",
+      "/new-projects/chennai-residence/3.jpg",
+      "/new-projects/chennai-residence/4.jpg",
+      "/new-projects/chennai-residence/5.jpg",
+      "/new-projects/chennai-residence/6.jpg",
+      "/new-projects/chennai-residence/7.jpg",
+      "/new-projects/chennai-residence/8.jpg",
+      "/new-projects/chennai-residence/9.jpg",
+      "/new-projects/chennai-residence/10.jpg",
+      "/new-projects/chennai-residence/11.jpg",
+      "/new-projects/chennai-residence/12.jpg"
+    ],
     testimonial: { userImg: "/new-projects/chennai-residence/4.jpg" }
   },
   {
@@ -39,6 +53,23 @@ export const projectsData = [
       { id: 9, title: "View 9", category: "Interior", image: "/new-projects/defence-colony-residence/12.jpg" },
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/defence-colony-residence/13.jpg" },
       { id: 11, title: "View 11", category: "Interior", image: "/new-projects/defence-colony-residence/14.jpg" }
+    ],
+    boards: [
+      "/new-projects/defence-colony-residence/1.jpg",
+      "/new-projects/defence-colony-residence/2.jpg",
+      "/new-projects/defence-colony-residence/3.jpg",
+      "/new-projects/defence-colony-residence/4.jpg",
+      "/new-projects/defence-colony-residence/5.jpg",
+      "/new-projects/defence-colony-residence/6.jpg",
+      "/new-projects/defence-colony-residence/7.jpg",
+      "/new-projects/defence-colony-residence/8.jpg",
+      "/new-projects/defence-colony-residence/9.jpg",
+      "/new-projects/defence-colony-residence/10.jpg",
+      "/new-projects/defence-colony-residence/11.jpg",
+      "/new-projects/defence-colony-residence/12.jpg",
+      "/new-projects/defence-colony-residence/13.jpg",
+      "/new-projects/defence-colony-residence/14.jpg",
+      "/new-projects/defence-colony-residence/15.jpg"
     ],
     testimonial: { userImg: "/new-projects/defence-colony-residence/4.jpg" }
   },
@@ -64,6 +95,24 @@ export const projectsData = [
       { id: 11, title: "View 11", category: "Interior", image: "/new-projects/faridabad-residence/14.jpg" },
       { id: 12, title: "View 12", category: "Interior", image: "/new-projects/faridabad-residence/15.jpg" }
     ],
+    boards: [
+      "/new-projects/faridabad-residence/1.jpg",
+      "/new-projects/faridabad-residence/2.jpg",
+      "/new-projects/faridabad-residence/3.jpg",
+      "/new-projects/faridabad-residence/4.jpg",
+      "/new-projects/faridabad-residence/5.jpg",
+      "/new-projects/faridabad-residence/6.jpg",
+      "/new-projects/faridabad-residence/7.jpg",
+      "/new-projects/faridabad-residence/8.jpg",
+      "/new-projects/faridabad-residence/9.jpg",
+      "/new-projects/faridabad-residence/10.jpg",
+      "/new-projects/faridabad-residence/11.jpg",
+      "/new-projects/faridabad-residence/12.jpg",
+      "/new-projects/faridabad-residence/13.jpg",
+      "/new-projects/faridabad-residence/14.jpg",
+      "/new-projects/faridabad-residence/15.jpg",
+      "/new-projects/faridabad-residence/16.jpg"
+    ],
     testimonial: { userImg: "/new-projects/faridabad-residence/4.jpg" }
   },
   {
@@ -87,6 +136,23 @@ export const projectsData = [
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/goa-residence/13.jpg" },
       { id: 11, title: "View 11", category: "Interior", image: "/new-projects/goa-residence/14.jpg" }
     ],
+    boards: [
+      "/new-projects/goa-residence/1.jpg",
+      "/new-projects/goa-residence/2.jpg",
+      "/new-projects/goa-residence/3.jpg",
+      "/new-projects/goa-residence/4.jpg",
+      "/new-projects/goa-residence/5.jpg",
+      "/new-projects/goa-residence/6.jpg",
+      "/new-projects/goa-residence/7.jpg",
+      "/new-projects/goa-residence/8.jpg",
+      "/new-projects/goa-residence/9.jpg",
+      "/new-projects/goa-residence/10.jpg",
+      "/new-projects/goa-residence/11.jpg",
+      "/new-projects/goa-residence/12.jpg",
+      "/new-projects/goa-residence/13.jpg",
+      "/new-projects/goa-residence/14.jpg",
+      "/new-projects/goa-residence/15.jpg"
+    ],
     testimonial: { userImg: "/new-projects/goa-residence/4.jpg" }
   },
   {
@@ -107,6 +173,21 @@ export const projectsData = [
       { id: 7, title: "View 7", category: "Interior", image: "/new-projects/gurgaon-magnolias/10.jpg" },
       { id: 8, title: "View 8", category: "Interior", image: "/new-projects/gurgaon-magnolias/11.jpg" },
       { id: 9, title: "View 9", category: "Interior", image: "/new-projects/gurgaon-magnolias/12.jpg" }
+    ],
+    boards: [
+      "/new-projects/gurgaon-magnolias/1.jpg",
+      "/new-projects/gurgaon-magnolias/2.jpg",
+      "/new-projects/gurgaon-magnolias/3.jpg",
+      "/new-projects/gurgaon-magnolias/4.jpg",
+      "/new-projects/gurgaon-magnolias/5.jpg",
+      "/new-projects/gurgaon-magnolias/6.jpg",
+      "/new-projects/gurgaon-magnolias/7.jpg",
+      "/new-projects/gurgaon-magnolias/8.jpg",
+      "/new-projects/gurgaon-magnolias/9.jpg",
+      "/new-projects/gurgaon-magnolias/10.jpg",
+      "/new-projects/gurgaon-magnolias/11.jpg",
+      "/new-projects/gurgaon-magnolias/12.jpg",
+      "/new-projects/gurgaon-magnolias/13.jpg"
     ],
     testimonial: { userImg: "/new-projects/gurgaon-magnolias/4.jpg" }
   },
@@ -131,6 +212,23 @@ export const projectsData = [
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/gurgaon-magnolias-02/13.jpg" },
       { id: 11, title: "View 11", category: "Interior", image: "/new-projects/gurgaon-magnolias-02/14.jpg" }
     ],
+    boards: [
+      "/new-projects/gurgaon-magnolias-02/1.jpg",
+      "/new-projects/gurgaon-magnolias-02/2.jpg",
+      "/new-projects/gurgaon-magnolias-02/3.jpg",
+      "/new-projects/gurgaon-magnolias-02/4.jpg",
+      "/new-projects/gurgaon-magnolias-02/5.jpg",
+      "/new-projects/gurgaon-magnolias-02/6.jpg",
+      "/new-projects/gurgaon-magnolias-02/7.jpg",
+      "/new-projects/gurgaon-magnolias-02/8.jpg",
+      "/new-projects/gurgaon-magnolias-02/9.jpg",
+      "/new-projects/gurgaon-magnolias-02/10.jpg",
+      "/new-projects/gurgaon-magnolias-02/11.jpg",
+      "/new-projects/gurgaon-magnolias-02/12.jpg",
+      "/new-projects/gurgaon-magnolias-02/13.jpg",
+      "/new-projects/gurgaon-magnolias-02/14.jpg",
+      "/new-projects/gurgaon-magnolias-02/15.jpg"
+    ],
     testimonial: { userImg: "/new-projects/gurgaon-magnolias-02/4.jpg" }
   },
   {
@@ -148,6 +246,18 @@ export const projectsData = [
       { id: 4, title: "View 4", category: "Interior", image: "/new-projects/ludhiana-commercial/7.jpg" },
       { id: 5, title: "View 5", category: "Interior", image: "/new-projects/ludhiana-commercial/8.jpg" },
       { id: 6, title: "View 6", category: "Interior", image: "/new-projects/ludhiana-commercial/9.jpg" }
+    ],
+    boards: [
+      "/new-projects/ludhiana-commercial/1.jpg",
+      "/new-projects/ludhiana-commercial/2.jpg",
+      "/new-projects/ludhiana-commercial/3.jpg",
+      "/new-projects/ludhiana-commercial/4.jpg",
+      "/new-projects/ludhiana-commercial/5.jpg",
+      "/new-projects/ludhiana-commercial/6.jpg",
+      "/new-projects/ludhiana-commercial/7.jpg",
+      "/new-projects/ludhiana-commercial/8.jpg",
+      "/new-projects/ludhiana-commercial/9.jpg",
+      "/new-projects/ludhiana-commercial/10.jpg"
     ],
     testimonial: { userImg: "/new-projects/ludhiana-commercial/4.jpg" }
   },
@@ -172,6 +282,23 @@ export const projectsData = [
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/maharani-bagh-residence/13.jpg" },
       { id: 11, title: "View 11", category: "Interior", image: "/new-projects/maharani-bagh-residence/14.jpg" }
     ],
+    boards: [
+      "/new-projects/maharani-bagh-residence/1.jpg",
+      "/new-projects/maharani-bagh-residence/2.jpg",
+      "/new-projects/maharani-bagh-residence/3.jpg",
+      "/new-projects/maharani-bagh-residence/4.jpg",
+      "/new-projects/maharani-bagh-residence/5.jpg",
+      "/new-projects/maharani-bagh-residence/6.jpg",
+      "/new-projects/maharani-bagh-residence/7.jpg",
+      "/new-projects/maharani-bagh-residence/8.jpg",
+      "/new-projects/maharani-bagh-residence/9.jpg",
+      "/new-projects/maharani-bagh-residence/10.jpg",
+      "/new-projects/maharani-bagh-residence/11.jpg",
+      "/new-projects/maharani-bagh-residence/12.jpg",
+      "/new-projects/maharani-bagh-residence/13.jpg",
+      "/new-projects/maharani-bagh-residence/14.jpg",
+      "/new-projects/maharani-bagh-residence/15.jpg"
+    ],
     testimonial: { userImg: "/new-projects/maharani-bagh-residence/4.jpg" }
   },
   {
@@ -192,6 +319,20 @@ export const projectsData = [
       { id: 7, title: "View 7", category: "Interior", image: "/new-projects/mumbai-apartment/10.jpg" },
       { id: 8, title: "View 8", category: "Interior", image: "/new-projects/mumbai-apartment/11.jpg" }
     ],
+    boards: [
+      "/new-projects/mumbai-apartment/1.jpg",
+      "/new-projects/mumbai-apartment/2.jpg",
+      "/new-projects/mumbai-apartment/3.jpg",
+      "/new-projects/mumbai-apartment/4.jpg",
+      "/new-projects/mumbai-apartment/5.jpg",
+      "/new-projects/mumbai-apartment/6.jpg",
+      "/new-projects/mumbai-apartment/7.jpg",
+      "/new-projects/mumbai-apartment/8.jpg",
+      "/new-projects/mumbai-apartment/9.jpg",
+      "/new-projects/mumbai-apartment/10.jpg",
+      "/new-projects/mumbai-apartment/11.jpg",
+      "/new-projects/mumbai-apartment/12.jpg"
+    ],
     testimonial: { userImg: "/new-projects/mumbai-apartment/4.jpg" }
   },
   {
@@ -209,6 +350,18 @@ export const projectsData = [
       { id: 4, title: "View 4", category: "Interior", image: "/new-projects/mumbai-apartment-02/7.jpg" },
       { id: 5, title: "View 5", category: "Interior", image: "/new-projects/mumbai-apartment-02/8.jpg" },
       { id: 6, title: "View 6", category: "Interior", image: "/new-projects/mumbai-apartment-02/9.jpg" }
+    ],
+    boards: [
+      "/new-projects/mumbai-apartment-02/1.jpg",
+      "/new-projects/mumbai-apartment-02/2.jpg",
+      "/new-projects/mumbai-apartment-02/3.jpg",
+      "/new-projects/mumbai-apartment-02/4.jpg",
+      "/new-projects/mumbai-apartment-02/5.jpg",
+      "/new-projects/mumbai-apartment-02/6.jpg",
+      "/new-projects/mumbai-apartment-02/7.jpg",
+      "/new-projects/mumbai-apartment-02/8.jpg",
+      "/new-projects/mumbai-apartment-02/9.jpg",
+      "/new-projects/mumbai-apartment-02/10.jpg"
     ],
     testimonial: { userImg: "/new-projects/mumbai-apartment-02/4.jpg" }
   },
@@ -232,6 +385,22 @@ export const projectsData = [
       { id: 9, title: "View 9", category: "Interior", image: "/new-projects/raipur-residence/12.jpg" },
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/raipur-residence/13.jpg" }
     ],
+    boards: [
+      "/new-projects/raipur-residence/1.jpg",
+      "/new-projects/raipur-residence/2.jpg",
+      "/new-projects/raipur-residence/3.jpg",
+      "/new-projects/raipur-residence/4.jpg",
+      "/new-projects/raipur-residence/5.jpg",
+      "/new-projects/raipur-residence/6.jpg",
+      "/new-projects/raipur-residence/7.jpg",
+      "/new-projects/raipur-residence/8.jpg",
+      "/new-projects/raipur-residence/9.jpg",
+      "/new-projects/raipur-residence/10.jpg",
+      "/new-projects/raipur-residence/11.jpg",
+      "/new-projects/raipur-residence/12.jpg",
+      "/new-projects/raipur-residence/13.jpg",
+      "/new-projects/raipur-residence/14.jpg"
+    ],
     testimonial: { userImg: "/new-projects/raipur-residence/4.jpg" }
   },
   {
@@ -254,6 +423,22 @@ export const projectsData = [
       { id: 9, title: "View 9", category: "Interior", image: "/new-projects/raipur-residence-02/12.jpg" },
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/raipur-residence-02/13.jpg" }
     ],
+    boards: [
+      "/new-projects/raipur-residence-02/1.jpg",
+      "/new-projects/raipur-residence-02/2.jpg",
+      "/new-projects/raipur-residence-02/3.jpg",
+      "/new-projects/raipur-residence-02/4.jpg",
+      "/new-projects/raipur-residence-02/5.jpg",
+      "/new-projects/raipur-residence-02/6.jpg",
+      "/new-projects/raipur-residence-02/7.jpg",
+      "/new-projects/raipur-residence-02/8.jpg",
+      "/new-projects/raipur-residence-02/9.jpg",
+      "/new-projects/raipur-residence-02/10.jpg",
+      "/new-projects/raipur-residence-02/11.jpg",
+      "/new-projects/raipur-residence-02/12.jpg",
+      "/new-projects/raipur-residence-02/13.jpg",
+      "/new-projects/raipur-residence-02/14.jpg"
+    ],
     testimonial: { userImg: "/new-projects/raipur-residence-02/4.jpg" }
   },
   {
@@ -273,6 +458,20 @@ export const projectsData = [
       { id: 6, title: "View 6", category: "Interior", image: "/new-projects/raipur-residence-03/9.jpg" },
       { id: 7, title: "View 7", category: "Interior", image: "/new-projects/raipur-residence-03/10.jpg" },
       { id: 8, title: "View 8", category: "Interior", image: "/new-projects/raipur-residence-03/11.jpg" }
+    ],
+    boards: [
+      "/new-projects/raipur-residence-03/1.jpg",
+      "/new-projects/raipur-residence-03/2.jpg",
+      "/new-projects/raipur-residence-03/3.jpg",
+      "/new-projects/raipur-residence-03/4.jpg",
+      "/new-projects/raipur-residence-03/5.jpg",
+      "/new-projects/raipur-residence-03/6.jpg",
+      "/new-projects/raipur-residence-03/7.jpg",
+      "/new-projects/raipur-residence-03/8.jpg",
+      "/new-projects/raipur-residence-03/9.jpg",
+      "/new-projects/raipur-residence-03/10.jpg",
+      "/new-projects/raipur-residence-03/11.jpg",
+      "/new-projects/raipur-residence-03/12.jpg"
     ],
     testimonial: { userImg: "/new-projects/raipur-residence-03/4.jpg" }
   },
@@ -297,6 +496,23 @@ export const projectsData = [
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/raipur-residence-04/13.jpg" },
       { id: 11, title: "View 11", category: "Interior", image: "/new-projects/raipur-residence-04/14.jpg" }
     ],
+    boards: [
+      "/new-projects/raipur-residence-04/1.jpg",
+      "/new-projects/raipur-residence-04/2.jpg",
+      "/new-projects/raipur-residence-04/3.jpg",
+      "/new-projects/raipur-residence-04/4.jpg",
+      "/new-projects/raipur-residence-04/5.jpg",
+      "/new-projects/raipur-residence-04/6.jpg",
+      "/new-projects/raipur-residence-04/7.jpg",
+      "/new-projects/raipur-residence-04/8.jpg",
+      "/new-projects/raipur-residence-04/9.jpg",
+      "/new-projects/raipur-residence-04/10.jpg",
+      "/new-projects/raipur-residence-04/11.jpg",
+      "/new-projects/raipur-residence-04/12.jpg",
+      "/new-projects/raipur-residence-04/13.jpg",
+      "/new-projects/raipur-residence-04/14.jpg",
+      "/new-projects/raipur-residence-04/15.jpg"
+    ],
     testimonial: { userImg: "/new-projects/raipur-residence-04/4.jpg" }
   },
   {
@@ -318,6 +534,22 @@ export const projectsData = [
       { id: 8, title: "View 8", category: "Interior", image: "/new-projects/moradabad-residence-01/11.jpg" },
       { id: 9, title: "View 9", category: "Interior", image: "/new-projects/moradabad-residence-01/12.jpg" },
       { id: 10, title: "View 10", category: "Interior", image: "/new-projects/moradabad-residence-01/13.jpg" }
+    ],
+    boards: [
+      "/new-projects/moradabad-residence-01/1.jpg",
+      "/new-projects/moradabad-residence-01/2.jpg",
+      "/new-projects/moradabad-residence-01/3.jpg",
+      "/new-projects/moradabad-residence-01/4.jpg",
+      "/new-projects/moradabad-residence-01/5.jpg",
+      "/new-projects/moradabad-residence-01/6.jpg",
+      "/new-projects/moradabad-residence-01/7.jpg",
+      "/new-projects/moradabad-residence-01/8.jpg",
+      "/new-projects/moradabad-residence-01/9.jpg",
+      "/new-projects/moradabad-residence-01/10.jpg",
+      "/new-projects/moradabad-residence-01/11.jpg",
+      "/new-projects/moradabad-residence-01/12.jpg",
+      "/new-projects/moradabad-residence-01/13.jpg",
+      "/new-projects/moradabad-residence-01/14.jpg"
     ],
     testimonial: { userImg: "/new-projects/moradabad-residence-01/4.jpg" }
   },
