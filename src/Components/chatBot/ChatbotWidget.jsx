@@ -428,7 +428,6 @@ const ChatbotWidget = () => {
  </div>
  <div>
  <p className="text-white text-sm font-semibold tracking-wider lowercase">essentia assistant</p>
- <p className="text-zinc-400 text-[10px] tracking-widest lowercase mt-0.5">powered by groq</p>
  </div>
  </div>
  <button onClick={() => setIsOpen(false)}
@@ -542,7 +541,7 @@ const ChatbotWidget = () => {
  </AnimatePresence>
 
  {/* Input Bar */}
- <form onSubmit={handleSubmit} className="ee-chat-bar px-4 pt-3 pb-2.5 bg-black/60 border-t border-white/10 flex gap-2.5 flex-shrink-0">
+ <form onSubmit={handleSubmit} className="ee-chat-bar px-4 py-3 bg-black/60 border-t border-white/10 flex gap-2.5 flex-shrink-0">
  <input ref={inputRef} type="text" value={input} onChange={(e) => setInput(e.target.value)}
  placeholder={awaitingSubmitConfirm ?"type yes to submit or no to cancel..." :"ask anything or describe your project..."}
  disabled={isLoading}
@@ -554,13 +553,6 @@ const ChatbotWidget = () => {
  </svg>
  </button>
  </form>
-
- {/* Powered by */}
- <div className="ee-chat-bar bg-black/60 pb-3 flex justify-center flex-shrink-0">
- <p className="text-[10px] text-zinc-500 tracking-widest lowercase font-light">
- powered by groq
- </p>
- </div>
  </motion.div>
  )}
  </AnimatePresence>
