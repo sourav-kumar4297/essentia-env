@@ -63,7 +63,7 @@ const ProjectDetail = () => {
 
  {project.boards?.length > 0 ? (
  <section className="bg-black py-10 md:py-16">
- <div className="max-w-[1400px] mx-auto px-4 md:px-16 lg:px-24 flex flex-col">
+ <div className="max-w-[1400px] mx-auto px-4 md:px-16 lg:px-24 flex flex-col gap-4 md:gap-8">
  {project.boards.map((src, idx) => (
  <img
  key={src}
