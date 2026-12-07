@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronRight, Moon, Sun } from 'lucide-react';
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useTheme } from './ThemeContext';
 
 const Header = () => {
@@ -18,7 +18,7 @@ const Header = () => {
   const [visible, setVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const lastScrollY = useRef(0);
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const logoSrc = theme === 'light' ? '/black-logo.png' : '/essentia R W.webp';
 
   // Desktop dropdown ko band karein jab bahar tap/click ho
@@ -323,17 +323,7 @@ const Header = () => {
             </ul>
           </nav>
 
-          {/* Theme and menu */}
           <div className="flex items-center gap-1">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-              className="flex items-center justify-center w-10 h-10 text-white"
-            >
-              {theme === 'light' ? <Moon size={18} strokeWidth={1.5} /> : <Sun size={18} strokeWidth={1.5} />}
-            </button>
-
           {/* Hamburger Icon (Mobile) */}
           <motion.div
             variants={itemVariants}
