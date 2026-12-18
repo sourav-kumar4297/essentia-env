@@ -35,6 +35,7 @@ import CreativeVisionSection from "../Components/homeSections/CreativeVisionSect
 import ServicesSection from "../Components/homeSections/ServicesSection";
 import ProjectsSection from "../Components/homeSections/ProjectsSection";
 // import JournalsSection from "../Components/homeSections/JournalsSection";
+import DevelopersSection from "../Components/homeSections/DevelopersSection";
 import ReviewSection from "../Components/homeSections/ReviewSection";
 import NewsletterSection from "../Components/homeSections/NewsletterSection";
 
@@ -190,6 +191,7 @@ const Home = () => {
         <ServicesSection />
         <ProjectsSection />
         {/* <JournalsSection /> */}
+        <DevelopersSection />
         <ReviewSection />
         <NewsletterSection />
       </div>

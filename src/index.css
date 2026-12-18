@@ -285,3 +285,26 @@ html:not(.site-light) .ee-chat .ee-chat-panel {
   color: #fff;
   border-color: rgb(255 255 255 / 0.1);
 }
+
+@keyframes ee-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.ee-marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.ee-marquee-track {
+  animation: ee-marquee 40s linear infinite;
+}
+
+.ee-marquee:hover .ee-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ee-marquee-track {
+    animation-duration: 120s;
+  }
+}
